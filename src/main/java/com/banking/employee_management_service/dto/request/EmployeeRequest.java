@@ -1,5 +1,6 @@
 package com.banking.employee_management_service.dto.request;
 
+import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -14,12 +15,10 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 @AllArgsConstructor
 public class EmployeeRequest {
-    @NotNull
-    private Long id;
     @NotBlank
     private String name;
     @NotBlank
     private String department;
-    @NotNull @Positive
+    @NotNull @Positive @Digits(integer = 10, fraction = 2)
     private BigDecimal salary;
 }

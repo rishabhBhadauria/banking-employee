@@ -1,17 +1,15 @@
 package com.banking.employee_management_service.dto.response;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.Setter;
+import com.banking.employee_management_service.entity.Employee;
 
 import java.math.BigDecimal;
 
-@Getter
-@Setter
-@AllArgsConstructor
-public class EmployeeResponse {
-    private Long id;
-    private String name;
-    private String department;
-    private BigDecimal salary;
+public record EmployeeResponse(Long id, String name, String department, BigDecimal salary) {
+
+    public static EmployeeResponse from(Employee employee) {
+        return new EmployeeResponse(employee.getId(),
+                employee.getName(),
+                employee.getDepartment(),
+                employee.getSalary());
+    }
 }

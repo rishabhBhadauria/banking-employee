@@ -5,10 +5,19 @@ spring:
     problemdetails:
       enabled: true
   datasource:
-    url: jdbc:h2:file:./data/employees
-    username: sa
-    password:
+#    url: jdbc:h2:file:./data/employees
+    url: jdbc:mysql://localhost:3306/banking_app
+    username: root
+    password: admin
   jpa:
     hibernate:
       ddl-auto: update
     open-in-view: false
+  data:
+      redis:
+        host: localhost
+        port: 6379
+      cache:
+        type: redis
+
+
