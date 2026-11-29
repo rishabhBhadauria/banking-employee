@@ -1,23 +1,35 @@
 spring:
   application:
     name: employee-management-service
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
   mvc:
     problemdetails:
       enabled: true
   datasource:
-#    url: jdbc:h2:file:./data/employees
-    url: jdbc:mysql://localhost:3306/banking_app
-    username: root
-    password: admin
+    url: ${DB_URL:jdbc:mysql://localhost:3306/banking_app}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 30000
   jpa:
-    hibernate:
-      ddl-auto: update
     open-in-view: false
+    hibernate:
+      ddl-auto: validate
   data:
-      redis:
-        host: localhost
-        port: 6379
-      cache:
-        type: redis
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+  cache:
+    type: redis
+    redis:
+      time-to-live: 10m
+      cache-null-values: false
 
-
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

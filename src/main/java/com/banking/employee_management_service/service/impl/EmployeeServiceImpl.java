@@ -8,6 +8,10 @@ import com.banking.employee_management_service.exception.EmployeeNotFoundExcepti
 import com.banking.employee_management_service.repository.EmployeeRepository;
 import com.banking.employee_management_service.service.EmployeeService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.hibernate.annotations.Cache;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
@@ -16,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.List;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
@@ -35,12 +40,14 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
+    @Cacheable(cacheNames = "employee",key = "#id")
     public EmployeeResponse getEmployee(long id) {
         return EmployeeResponse.from(findEmployee(id));
     }
 
     @Override
     @Transactional
+    @CacheEvict(cacheNames = "employee", key = "#id")
     public EmployeeResponse updateEmployee(long id, EmployeeRequest request) {
         Employee employee = findEmployee(id);
         employee.setName(request.getName().strip());
@@ -63,6 +70,7 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     private Employee findEmployee(long id) {
+        log.info("Find employee by ID : {}",id);
         return employeeRepository.findById(id)
                 .orElseThrow(() -> new EmployeeNotFoundException(id));
     }
