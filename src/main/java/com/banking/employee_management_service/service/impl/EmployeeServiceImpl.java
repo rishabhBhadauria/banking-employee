@@ -9,15 +9,12 @@ import com.banking.employee_management_service.repository.EmployeeRepository;
 import com.banking.employee_management_service.service.EmployeeService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.hibernate.annotations.Cache;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.bind.annotation.RequestMapping;
-
 import java.util.List;
 
 @Slf4j
@@ -35,7 +32,8 @@ public class EmployeeServiceImpl implements EmployeeService {
     public EmployeeResponse createEmployee(EmployeeRequest request) {
         Employee employee = new Employee(request.getName().strip(),
                 request.getDepartment().strip(),
-                request.getSalary());
+                request.getSalary(),
+                request.getEmail());
         return EmployeeResponse.from(employeeRepository.save(employee));
     }
 

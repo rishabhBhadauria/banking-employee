@@ -29,10 +29,14 @@ public class Employee {
     private String department;
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal salary;
+    @Column(nullable = false)
+    private String email;
 
-    public Employee(String name, String department, BigDecimal salary) {
+    public Employee(String name, String department, BigDecimal salary, String email) {
         this.name = name;
         this.department = department;
         this.salary = salary;
+        this.email = email;
+
     }
 }
