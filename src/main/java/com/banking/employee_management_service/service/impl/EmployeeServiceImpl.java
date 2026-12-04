@@ -4,6 +4,7 @@ import com.banking.employee_management_service.dto.request.EmployeeRequest;
 import com.banking.employee_management_service.dto.response.EmployeeResponse;
 import com.banking.employee_management_service.dto.response.PageResponse;
 import com.banking.employee_management_service.entity.Employee;
+import com.banking.employee_management_service.event.producer.EmployeeEventPublisher;
 import com.banking.employee_management_service.exception.EmployeeNotFoundException;
 import com.banking.employee_management_service.repository.EmployeeRepository;
 import com.banking.employee_management_service.service.EmployeeService;
@@ -26,6 +27,7 @@ public class EmployeeServiceImpl implements EmployeeService {
     private static final Sort BY_ID = Sort.by("id");
 
     private final EmployeeRepository employeeRepository;
+    private final EmployeeEventPublisher eventPublisher;
 
     @Override
     @Transactional
@@ -34,7 +36,10 @@ public class EmployeeServiceImpl implements EmployeeService {
                 request.getDepartment().strip(),
                 request.getSalary(),
                 request.getEmail());
-        return EmployeeResponse.from(employeeRepository.save(employee));
+
+        Employee saved = employeeRepository.save(employee);
+        eventPublisher.publishCreated(saved.getId(), saved.getEmail());   // THE LINE THAT PUBLISHES
+        return EmployeeResponse.from(saved);
     }
 
     @Override

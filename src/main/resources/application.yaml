@@ -26,6 +26,8 @@ spring:
     redis:
       time-to-live: 10m
       cache-null-values: false
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
 
 management:
   endpoints:
